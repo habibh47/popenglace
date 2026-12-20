@@ -1,0 +1,42 @@
+---
+// Bac de glace inox vu de dessus (cahier 5.1).
+import Scoop from './Scoop.astro';
+import { flavorStyle, getFlavor } from './_flavor';
+
+interface Props {
+  flavor: string;
+  withScoop?: boolean;
+  class?: string;
+}
+const { flavor, withScoop = false, class: cls } = Astro.props;
+const glyph = getFlavor(flavor)?.glyph ?? 'konkoron';
+const ice =
+  'M16 24 Q22.4 20 28.8 24 Q35.2 28 41.6 24 Q48 20 54.4 24 Q60.8 28 67.2 24 Q73.6 20 80 24 Q86.4 28 92.8 24 Q99.2 20 105.6 24 Q112 28 118.4 24 Q124.8 20 131.2 24 Q137.6 28 144 24 L144 98 Q144 104 138 104 L22 104 Q16 104 16 98 Z';
+---
+<svg class:list={['tub', cls]} viewBox="0 0 160 120" style={flavorStyle(flavor)} aria-hidden="true" focusable="false">
+  <rect class="tub__steel" x="4" y="4" width="152" height="112" rx="14" />
+  <rect class="tub__rim" x="12" y="12" width="136" height="96" rx="9" />
+  <path class="tub__ice" d={ice} />
+  <g class="tub__grooves">
+    <path d="M30 60 Q70 40 120 58" />
+    <path d="M28 78 Q74 62 128 80" />
+    <path d="M40 94 Q80 84 118 96" />
+  </g>
+  <use href={`#ing-${glyph}`} x="112" y="20" width="28" height="28" />
+  {withScoop && (
+    <g data-tub-scoop class="tub__scoop">
+      <Scoop flavor={flavor} size={48} x="56" y="34" />
+    </g>
+  )}
+</svg>
+
+<style is:global>
+  @layer interactive {
+    .tub { display: block; width: 100%; height: auto; overflow: visible; }
+    .tub__steel { fill: var(--pg-steel); stroke: var(--pg-ink); stroke-width: 3; }
+    .tub__rim { fill: var(--pg-steel-600); }
+    .tub__ice { fill: var(--scoop); stroke: var(--pg-ink); stroke-width: 2; stroke-linejoin: round; }
+    .tub__grooves path { fill: none; stroke: var(--scoop-deep); stroke-width: 3; stroke-linecap: round; opacity: 0.35; }
+    .tub__scoop { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+  }
+</style>

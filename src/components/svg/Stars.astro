@@ -1,0 +1,22 @@
+---
+// Étoiles de la note Google (section Venir). Décoratives : la note est écrite à côté.
+interface Props {
+  count?: number;
+  class?: string;
+}
+const { count = 5, class: cls } = Astro.props;
+const star = 'M12 2.6 L14.8 8.6 L21.4 9.3 L16.5 13.8 L17.9 20.3 L12 17 L6.1 20.3 L7.5 13.8 L2.6 9.3 L9.2 8.6 Z';
+---
+<span class:list={['stars', cls]} aria-hidden="true">
+  {Array.from({ length: count }, () => (
+    <svg class="stars__star" viewBox="0 0 24 24" width="28" height="28" focusable="false"><path d={star} /></svg>
+  ))}
+</span>
+
+<style is:global>
+  @layer interactive {
+    .stars { display: inline-flex; gap: 4px; }
+    .stars__star { display: block; overflow: visible; }
+    .stars__star path { fill: var(--pg-sun); stroke: var(--pg-ink); stroke-width: 1.6; stroke-linejoin: round; }
+  }
+</style>

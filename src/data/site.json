@@ -1,0 +1,56 @@
+{
+  "_todo": "Note et nombre d'avis Google à mettre à jour régulièrement.",
+  "name": "Popenglace",
+  "phone": "+221771916346",
+  "phoneDisplay": "+221 77 191 63 46",
+  "whatsapp": "221771916346",
+  "email": "popenglace@gmail.com",
+  "instagram": "https://instagram.com/popenglace",
+  "facebook": "https://facebook.com/Popenglace",
+  "mapsUrl": "https://www.google.com/maps/place/Popenglace/@14.5505564,-17.108303,17z",
+  "geo": {
+    "lat": 14.5505564,
+    "lng": -17.108303
+  },
+  "hours": [
+    {
+      "days": [
+        "sat",
+        "sun"
+      ],
+      "opens": "14:00",
+      "closes": "18:00"
+    }
+  ],
+  "reviews": {
+    "rating": 5.0,
+    "count": 16
+  },
+  "events": [
+    {
+      "id": "simple",
+      "price": 60000,
+      "flavors": 2,
+      "cones": 20,
+      "guests": 30,
+      "toppings": 0
+    },
+    {
+      "id": "complete",
+      "price": 120000,
+      "flavors": 4,
+      "cones": 40,
+      "guests": 60,
+      "toppings": 0
+    },
+    {
+      "id": "gourmet",
+      "price": 140000,
+      "flavors": 4,
+      "cones": 40,
+      "guests": null,
+      "toppings": 2
+    }
+  ],
+  "address": "Le Bougainvillier, Popenguine"
+}

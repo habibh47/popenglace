@@ -1,0 +1,58 @@
+---
+// Fiche parfum (popover) : feuille basse sur mobile, carte centrée sur desktop.
+import Scoop from '../svg/Scoop.astro';
+import Button from '../ui/Button.astro';
+import type { Flavor } from '../svg/_flavor';
+import { flavorStyle } from '../svg/_flavor';
+import { ti, allergenList, type Lang } from '../../i18n/interactive';
+import { sectionIds } from '../../lib/i18n';
+
+interface Props {
+  flavor: Flavor;
+  lang: Lang;
+}
+const { flavor, lang } = Astro.props;
+const id = `fiche-${flavor.id}`;
+const composer = sectionIds(lang).commander;
+const allergenText = flavor.allergens.length
+  ? `${ti(lang, flavor.allergensConfirmed ? 'flavors.sheet.allergensConfirmed' : 'flavors.sheet.allergens')} : ${allergenList(lang, flavor.allergens)}`
+  : ti(lang, 'flavors.sheet.noAllergen');
+const allergenOut = lang === 'en' ? allergenText.replace(' : ', ': ') : allergenText;
+---
+<div
+  id={id}
+  popover
+  class="flavor-sheet"
+  data-flavor-sheet={flavor.id}
+  role="dialog"
+  aria-labelledby={`${id}-title`}
+  style={flavorStyle(flavor.id)}
+>
+  <div class="flavor-sheet__inner">
+    <button
+      type="button"
+      class="flavor-sheet__close"
+      popovertarget={id}
+      popovertargetaction="hide"
+      aria-label={ti(lang, 'flavors.sheet.close')}
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6 L18 18 M18 6 L6 18" /></svg>
+    </button>
+    <div class="flavor-sheet__art" data-sheet-art>
+      <Scoop flavor={flavor.id} size={160} />
+    </div>
+    <div class="flavor-sheet__content" data-sheet-content>
+      <h3 id={`${id}-title`} tabindex="-1">{flavor.name[lang]}</h3>
+      <p class="flavor-sheet__tag">{ti(lang, `flavors.tag.${flavor.kind}`)}</p>
+      <p class="flavor-sheet__desc">{flavor.description[lang]}</p>
+      <p class="flavor-sheet__allergens">{allergenOut}</p>
+      {flavor.orderable ? (
+        <Button href={`#${composer}`} variant="primary" size="lg" block attrs={{ 'data-add-flavor': flavor.id, 'data-flavor': flavor.id }}>
+          {ti(lang, 'flavors.sheet.add')}
+        </Button>
+      ) : (
+        <p class="flavor-sheet__event">{ti(lang, 'flavors.sheet.eventOnly')}</p>
+      )}
+    </div>
+  </div>
+</div>

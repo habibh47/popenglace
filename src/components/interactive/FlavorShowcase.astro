@@ -1,0 +1,34 @@
+---
+// Vitrine des parfums (cahier 2.4).
+import FlavorCard from './FlavorCard.astro';
+import FlavorSheet from './FlavorSheet.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { FLAVORS } from '../svg/_flavor';
+import { ti, type Lang } from '../../i18n/interactive';
+import '../../styles/interactive.css';
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+---
+<section id={id} class="flavors" data-flavor-showcase aria-labelledby={`${id}-title`}>
+  <div class="flavor-bg" aria-hidden="true">
+    <div class="flavor-bg__layer"></div>
+    <div class="flavor-bg__layer"></div>
+  </div>
+  <div class="container flavors__inner">
+    <SectionHeading id={id} kicker={ti(lang, 'flavors.kicker')} title={ti(lang, 'flavors.title')} lead={ti(lang, 'flavors.lead')} class="flavors__head" />
+    <ul class="flavors__grid" role="list">
+      {FLAVORS.map((f) => (
+        <li><FlavorCard flavor={f} lang={lang} /></li>
+      ))}
+    </ul>
+  </div>
+  {FLAVORS.map((f) => <FlavorSheet flavor={f} lang={lang} />)}
+</section>
+
+<script>
+  import '../../scripts/flavors';
+</script>

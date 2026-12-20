@@ -1,0 +1,185 @@
+{
+  "_todo": "Descriptions, catégories, disponibilités et allergènes à faire valider par Popenglace avant mise en production. Les couleurs reprennent les tokens --flavor-*.",
+  "flavors": [
+    {
+      "id": "konkoron",
+      "order": 1,
+      "name": { "fr": "Konkoron", "en": "Konkoron" },
+      "kind": "permanent",
+      "menus": ["shop", "event"],
+      "orderable": true,
+      "color": "#E9A84C", "deep": "#7A4A12", "tint": "#FCEBD0",
+      "glyph": "konkoron",
+      "description": {
+        "fr": "Le parfum signature de la maison, présent en boutique comme en événement. Laisse-toi surprendre, et demande-nous son secret.",
+        "en": "Our house signature, served both in the garden and at events. Let it surprise you, then ask us for its secret."
+      },
+      "allergens": ["milk", "egg"],
+      "allergensConfirmed": false,
+      "_todo": "Ingrédient principal du konkoron à décrire par la cliente ; couleur à ajuster selon la vraie teinte."
+    },
+    {
+      "id": "kenkeliba",
+      "order": 2,
+      "name": { "fr": "Kenkeliba", "en": "Kenkeliba" },
+      "kind": "permanent",
+      "menus": ["shop"],
+      "orderable": true,
+      "color": "#A8C46A", "deep": "#3F5A1C", "tint": "#EEF4DC",
+      "glyph": "kenkeliba",
+      "description": {
+        "fr": "Les feuilles de kinkéliba, l'infusion du petit matin, version glacée : herbacée, douce, étonnante.",
+        "en": "Kinkeliba leaves, Senegal's morning infusion, turned into ice cream: herbal, gentle and surprising."
+      },
+      "allergens": ["milk", "egg"],
+      "allergensConfirmed": false
+    },
+    {
+      "id": "cafe-touba",
+      "order": 3,
+      "name": { "fr": "Café touba", "en": "Café Touba" },
+      "kind": "permanent",
+      "menus": ["shop", "event"],
+      "orderable": true,
+      "color": "#8A5A3B", "deep": "#4A2A1E", "tint": "#F1E2D6",
+      "glyph": "cafe",
+      "description": {
+        "fr": "Le café épicé au poivre de Guinée qu'on boit à chaque coin de rue, en boule bien serrée.",
+        "en": "The Guinea pepper spiced coffee sold on every street corner, packed into a scoop."
+      },
+      "allergens": ["milk", "egg"],
+      "allergensConfirmed": false,
+      "_todo": "Vérifier si le « café » de la carte événement est bien le café touba."
+    },
+    {
+      "id": "bissap",
+      "order": 4,
+      "name": { "fr": "Bissap", "en": "Bissap (hibiscus)" },
+      "kind": "permanent",
+      "menus": ["shop"],
+      "orderable": true,
+      "color": "#C8193C", "deep": "#8E0F2B", "tint": "#FBDDE3",
+      "glyph": "bissap",
+      "description": {
+        "fr": "Fleurs d'hibiscus infusées : un rouge éclatant, une pointe acidulée, toute la fraîcheur du jus de bissap.",
+        "en": "Steeped hibiscus flowers: a bright red, a tangy edge and all the freshness of bissap juice."
+      },
+      "allergens": ["milk", "egg"],
+      "allergensConfirmed": false,
+      "_todo": "Préciser s'il s'agit d'une glace ou d'un sorbet (allergènes différents)."
+    },
+    {
+      "id": "baobab",
+      "order": 5,
+      "name": { "fr": "Baobab", "en": "Baobab" },
+      "kind": "permanent",
+      "menus": ["shop"],
+      "orderable": true,
+      "color": "#EADBC0", "deep": "#6B5A3A", "tint": "#F7F0E3",
+      "glyph": "baobab",
+      "description": {
+        "fr": "La pulpe de bouye, le fruit du baobab : crémeuse, légèrement acidulée, comme un bon jus de bouye bien frais.",
+        "en": "Bouye, the pulp of the baobab fruit: creamy, lightly tangy, like a glass of ice-cold bouye juice."
+      },
+      "allergens": ["milk", "egg"],
+      "allergensConfirmed": false
+    },
+    {
+      "id": "tigg-digge",
+      "order": 6,
+      "name": { "fr": "Tigg digge", "en": "Tigg digge (peanut)" },
+      "kind": "permanent",
+      "menus": ["shop", "event"],
+      "orderable": true,
+      "color": "#C98A55", "deep": "#6E3F1C", "tint": "#F6E4D2",
+      "glyph": "arachide",
+      "description": {
+        "fr": "La pâte d'arachide du mafé passe au dessert : ronde, grillée, généreuse.",
+        "en": "The peanut paste of mafé goes dessert: rich, roasted and generous."
+      },
+      "allergens": ["peanut", "milk", "egg"],
+      "allergensConfirmed": false
+    },
+    {
+      "id": "gingembre",
+      "order": 7,
+      "name": { "fr": "Gingembre", "en": "Ginger" },
+      "kind": "permanent",
+      "menus": ["shop"],
+      "orderable": true,
+      "color": "#F2CF6B", "deep": "#7A5A00", "tint": "#FDF3D3",
+      "glyph": "gingembre",
+      "description": {
+        "fr": "Du gingembre qui pique juste ce qu'il faut, comme un bon jus de gingembre maison.",
+        "en": "Ginger with just the right kick, like a good glass of homemade ginger juice."
+      },
+      "allergens": ["milk", "egg"],
+      "allergensConfirmed": false
+    },
+    {
+      "id": "riz-toaste",
+      "order": 8,
+      "name": { "fr": "Riz toasté", "en": "Toasted rice" },
+      "kind": "event",
+      "menus": ["event"],
+      "orderable": false,
+      "color": "#E8D3A8", "deep": "#6F5528", "tint": "#F8EFDD",
+      "glyph": "riz",
+      "description": {
+        "fr": "Des grains de riz dorés à la poêle pour une glace aux notes de noisette, douce et réconfortante.",
+        "en": "Pan-toasted rice grains for a nutty, mellow and comforting ice cream."
+      },
+      "allergens": ["milk", "egg"],
+      "allergensConfirmed": false
+    },
+    {
+      "id": "choco-bouye",
+      "order": 9,
+      "name": { "fr": "Choco-bouye", "en": "Choco-bouye" },
+      "kind": "event",
+      "menus": ["event"],
+      "orderable": false,
+      "color": "#5A3324", "deep": "#3A1F15", "tint": "#EBDDD5",
+      "glyph": "chocolat",
+      "description": {
+        "fr": "Le chocolat rencontre la bouye : un duo fondant et acidulé qu'on ne trouve qu'ici.",
+        "en": "Chocolate meets bouye (baobab pulp): a melting, tangy duo you'll only find here."
+      },
+      "allergens": ["milk", "egg", "soy"],
+      "allergensConfirmed": false
+    },
+    {
+      "id": "sorbet-saison",
+      "order": 10,
+      "name": { "fr": "Sorbet de saison", "en": "Seasonal sorbet" },
+      "kind": "seasonal",
+      "menus": ["shop", "event"],
+      "orderable": true,
+      "color": "#FF8A4C", "deep": "#9A3A0B", "tint": "#FFE5D6",
+      "glyph": "fruit",
+      "description": {
+        "fr": "Le fruit du moment, choisi selon la saison. Demande-nous ce qui est au bac ce week-end.",
+        "en": "The fruit of the moment, picked with the seasons. Ask us what's in the tub this weekend."
+      },
+      "allergens": [],
+      "allergensConfirmed": false
+    },
+    {
+      "id": "kola",
+      "order": 11,
+      "name": { "fr": "Kola", "en": "Kola" },
+      "kind": "special",
+      "menus": ["shop"],
+      "orderable": true,
+      "color": "#B5562A", "deep": "#6B2A10", "tint": "#F6DCCD",
+      "glyph": "kola",
+      "description": {
+        "fr": "La noix de kola, amère puis douce, en clin d'œil au livre Bitter Sweet. Une édition spéciale : demande-nous si elle est au menu.",
+        "en": "Kola nut, bitter then sweet, a nod to the book Bitter Sweet. A special edition: ask us if it's on the menu."
+      },
+      "allergens": ["milk", "egg"],
+      "allergensConfirmed": false,
+      "_todo": "Disponibilité réelle du parfum kola à confirmer (servi en dégustation le 19/12/2026)."
+    }
+  ]
+}

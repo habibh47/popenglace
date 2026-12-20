@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://popenglace.sn/sitemap-index.xml

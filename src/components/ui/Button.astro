@@ -1,0 +1,52 @@
+---
+// Bouton qui fond (DESIGN_SPEC 2.13, contrat tableau 23).
+import Icon from './Icon.astro';
+import type { IconName } from './Icon.astro';
+import type { Lang } from '../../lib/i18n';
+import { t } from '../../lib/i18n';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'whatsapp';
+  size?: 'md' | 'lg';
+  external?: boolean;
+  type?: 'link' | 'submit' | 'button';
+  attrs?: Record<string, string>;
+  icon?: IconName;
+  lang?: Lang;
+  block?: boolean;
+  class?: string;
+}
+const {
+  href = '#',
+  variant = 'primary',
+  size = 'lg',
+  external = false,
+  type = 'link',
+  attrs = {},
+  icon,
+  lang,
+  block = false,
+  class: cls
+} = Astro.props;
+
+const iconName: IconName | undefined = icon ?? (variant === 'whatsapp' ? 'whatsapp' : undefined);
+const classes = ['btn', `btn--${variant}`, `btn--${size}`, block && 'btn--block', cls];
+const ext = external ? { target: '_blank', rel: 'noopener' } : {};
+// Texte caché « nouvel onglet » : langue lue sur la prop, sinon sur l'URL courante.
+const l: Lang = lang ?? (Astro.url.pathname.startsWith('/en') ? 'en' : 'fr');
+---
+{type === 'link' ? (
+  <a class:list={classes} data-melt data-cursor="scoop" href={href} {...ext} {...attrs}>
+    {iconName && <Icon name={iconName} size={20} />}
+    <span class="btn__label"><slot /></span>
+    {external && <span class="visually-hidden"> {t(l, 'newtab')}</span>}
+    <span class="btn__drip" aria-hidden="true"></span>
+  </a>
+) : (
+  <button class:list={classes} data-melt data-cursor="scoop" type={type} {...attrs}>
+    {iconName && <Icon name={iconName} size={20} />}
+    <span class="btn__label"><slot /></span>
+    <span class="btn__drip" aria-hidden="true"></span>
+  </button>
+)}

@@ -1,0 +1,146 @@
+@layer reset, tokens, base, layout, components, interactive, motion, utilities;
+
+@layer tokens {
+  :root {
+    /* Couleurs de marque */
+    --pg-rose: #FF3366;          /* couleur d'action décorative, focus, grandes formes */
+    --pg-rose-600: #D61F52;      /* texte rose sur clair, fond des boutons primaires */
+    --pg-rose-100: #FFE0E8;
+    --pg-sun: #FFC21A;           /* fond hero, jaune de la photo */
+    --pg-sun-100: #FFF1C2;
+    --pg-wax: #C8361B;           /* rouge wax */
+    --pg-laterite: #C2502A;      /* décor et grands titres seulement (contraste 4,4:1 sur crème) */
+    --pg-cacao: #4A2A1E;
+    --pg-ink: #1F0E08;           /* encre des illustrations et du texte courant */
+    --pg-cream: #FFF6E6;         /* fond principal */
+    --pg-cream-200: #F7E6C8;
+    --pg-wafer: #F2C27B;         /* cornet, gaufre */
+    --pg-wood: #D9B27C;          /* cuillère en bois, plateau */
+    --pg-steel: #D9D4CC;         /* bac inox vu de dessus */
+    --pg-steel-600: #A9A197;
+    --pg-white: #FFFFFF;
+
+    /* Couleurs sémantiques */
+    --color-bg: var(--pg-cream);
+    --color-surface: var(--pg-white);
+    --color-text: var(--pg-ink);
+    --color-text-soft: var(--pg-cacao);
+    --color-action-bg: var(--pg-rose-600);
+    --color-action-text: var(--pg-cream);
+    --color-action-bg-hover: var(--pg-wax);
+    --color-link: var(--pg-rose-600);       /* sur fond crème ou blanc uniquement */
+    --color-link-on-sun: var(--pg-ink);     /* sur fond jaune : jamais de rose */
+    --color-focus-inner: var(--pg-ink);
+    --color-focus-outer: var(--pg-rose);
+    --color-success: #2E6B2F;
+    --color-error: #B3122E;
+
+    /* Une couleur par parfum : color = aplat de la boule, deep = texte et ombre (>= 4,5:1 sur tint), tint = fond de section */
+    --flavor-konkoron: #E9A84C;     --flavor-konkoron-deep: #7A4A12;     --flavor-konkoron-tint: #FCEBD0;
+    --flavor-kenkeliba: #A8C46A;    --flavor-kenkeliba-deep: #3F5A1C;    --flavor-kenkeliba-tint: #EEF4DC;
+    --flavor-cafe-touba: #8A5A3B;   --flavor-cafe-touba-deep: #4A2A1E;   --flavor-cafe-touba-tint: #F1E2D6;
+    --flavor-bissap: #C8193C;       --flavor-bissap-deep: #8E0F2B;       --flavor-bissap-tint: #FBDDE3;
+    --flavor-baobab: #EADBC0;       --flavor-baobab-deep: #6B5A3A;       --flavor-baobab-tint: #F7F0E3;
+    --flavor-tigg-digge: #C98A55;   --flavor-tigg-digge-deep: #6E3F1C;   --flavor-tigg-digge-tint: #F6E4D2;
+    --flavor-gingembre: #F2CF6B;    --flavor-gingembre-deep: #7A5A00;    --flavor-gingembre-tint: #FDF3D3;
+    --flavor-riz-toaste: #E8D3A8;   --flavor-riz-toaste-deep: #6F5528;   --flavor-riz-toaste-tint: #F8EFDD;
+    --flavor-choco-bouye: #5A3324;  --flavor-choco-bouye-deep: #3A1F15;  --flavor-choco-bouye-tint: #EBDDD5;
+    --flavor-sorbet-saison: #FF8A4C;--flavor-sorbet-saison-deep: #9A3A0B;--flavor-sorbet-saison-tint: #FFE5D6;
+    --flavor-kola: #B5562A;         --flavor-kola-deep: #6B2A10;         --flavor-kola-tint: #F6DCCD;
+
+    /* Typographies */
+    --font-display: "Fraunces Variable", "Fraunces Fallback", Georgia, "Times New Roman", serif;
+    --font-body: "Bricolage Grotesque Variable", "Bricolage Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display-settings: "SOFT" 100, "WONK" 0, "opsz" 72;
+    --font-display-settings-wonk: "SOFT" 100, "WONK" 1, "opsz" 144;
+
+    /* Échelle fluide, interpolée de 390 px à 1440 px de viewport */
+    --fs-xs:   clamp(0.8125rem, 0.789rem + 0.095vw, 0.875rem);  /* 13 à 14 px */
+    --fs-sm:   clamp(0.9375rem, 0.914rem + 0.095vw, 1rem);      /* 15 à 16 px */
+    --fs-base: clamp(1.0625rem, 1.016rem + 0.19vw, 1.1875rem);  /* 17 à 19 px */
+    --fs-lg:   clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);      /* 20 à 24 px */
+    --fs-xl:   clamp(1.625rem, 1.393rem + 0.952vw, 2.25rem);    /* 26 à 36 px */
+    --fs-2xl:  clamp(2.125rem, 1.614rem + 2.095vw, 3.5rem);     /* 34 à 56 px, titres de section */
+    --fs-3xl:  clamp(2.875rem, 1.529rem + 5.524vw, 6.5rem);     /* 46 à 104 px, H1 */
+    --fs-mega: clamp(4rem, 1.307rem + 11.048vw, 11.25rem);      /* 64 à 180 px, mots géants décoratifs */
+
+    --lh-tight: 0.95;   /* H1, mega */
+    --lh-title: 1.08;   /* H2, H3 */
+    --lh-snug: 1.3;     /* chapeaux, cartes */
+    --lh-body: 1.55;    /* texte courant */
+    --tracking-display: -0.02em;
+    --tracking-caps: 0.08em; /* surtitres en capitales */
+    --fw-body: 400;
+    --fw-body-strong: 650;
+    --fw-display: 760;
+    --fw-display-black: 900;
+    --measure: 62ch;
+
+    /* Espacements (base 4 px) */
+    --sp-1: 0.25rem;  /* 4 */
+    --sp-2: 0.5rem;   /* 8 */
+    --sp-3: 0.75rem;  /* 12 */
+    --sp-4: 1rem;     /* 16 */
+    --sp-5: 1.5rem;   /* 24 */
+    --sp-6: 2rem;     /* 32 */
+    --sp-7: 3rem;     /* 48 */
+    --sp-8: 4rem;     /* 64 */
+    --sp-9: 6rem;     /* 96 */
+    --sp-10: 8rem;    /* 128 */
+    --gutter: clamp(1.25rem, 0.6rem + 2.667vw, 3rem);         /* 20 à 48 px */
+    --space-section: clamp(3.5rem, 1.829rem + 6.857vw, 8rem); /* 56 à 128 px */
+    --container: 75rem;       /* 1200 px */
+    --container-wide: 85rem;  /* 1360 px */
+    --header-h: 4rem;         /* 64 px mobile, 80 px desktop via media query dans global.css */
+    --tap: 2.75rem;           /* 44 px, cible tactile minimale */
+
+    /* Rayons */
+    --r-sm: 0.5rem;
+    --r-md: 1rem;
+    --r-lg: 1.75rem;
+    --r-pill: 999px;
+    --r-scoop: 46% 54% 52% 48% / 55% 50% 50% 45%;  /* forme molle de boule */
+
+    /* Traits et ombres (style sticker illustré) */
+    --bw: 3px;
+    --bw-thin: 2px;
+    --shadow-hard-sm: 2px 3px 0 0 var(--pg-ink);
+    --shadow-hard-md: 4px 6px 0 0 var(--pg-ink);
+    --shadow-hard-lg: 8px 10px 0 0 var(--pg-ink);
+    --shadow-soft: 0 12px 32px rgb(74 42 30 / 0.18);
+    --shadow-sheet: 0 -12px 40px rgb(31 14 8 / 0.25);
+
+    /* Motion : easings nommés (équivalents GSAP en commentaire) */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);        /* GSAP "expo.out" : entrées */
+    --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);     /* GSAP "power2.inOut" : déplacements, fondus croisés */
+    --ease-scoop: cubic-bezier(0.34, 1.56, 0.64, 1);  /* GSAP "back.out(1.7)" : boules, pop */
+    --ease-melt: cubic-bezier(0.5, 0, 0.75, 0);       /* GSAP "power3.in" : coulure qui accélère */
+    --ease-squish: cubic-bezier(0.25, 1.8, 0.5, 1);   /* GSAP "back.out(2.6)" : écrasement au contact */
+    /* GSAP uniquement : "elastic.out(1, 0.45)" = rebond du compteur ; "sine.inOut" = respiration idle */
+
+    /* Motion : durées nommées */
+    --dur-xs: 120ms;    /* retour d'appui */
+    --dur-s: 200ms;     /* survol, couleur de focus */
+    --dur-m: 320ms;     /* fonte des boutons, puces */
+    --dur-l: 560ms;     /* apparition de section, fiche parfum */
+    --dur-xl: 900ms;    /* coulure, boule qui tombe */
+    --dur-intro: 1600ms;/* intro complète, plafond absolu 1800 ms */
+    --stagger: 60ms;
+
+    /* Plans */
+    --z-base: 1;
+    --z-sticky-bar: 40;
+    --z-header: 50;
+    --z-cursor: 100;
+  }
+
+  @media (min-width: 64rem) {
+    :root { --header-h: 5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --dur-xs: 0ms; --dur-s: 0ms; --dur-m: 0ms; --dur-l: 0ms; --dur-xl: 0ms; --dur-intro: 0ms; --stagger: 0ms;
+    }
+  }
+}

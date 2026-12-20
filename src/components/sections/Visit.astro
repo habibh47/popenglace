@@ -1,0 +1,70 @@
+---
+// Venir à Popenguine (DESIGN_SPEC 2.9). Pas d'iframe Google Maps : lien externe uniquement.
+import type { Lang } from '../../lib/i18n';
+import { t, fill, splitList } from '../../lib/i18n';
+import { waLink } from '../../lib/whatsapp';
+import site from '../../data/site.json';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import OpenBadge from '../ui/OpenBadge.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Pot from '../svg/Pot.astro';
+import Stars from '../svg/Stars.astro';
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const nt = t(lang, 'newtab');
+const score = lang === 'fr' ? site.reviews.rating.toFixed(1).replace('.', ',') : site.reviews.rating.toFixed(1);
+---
+<section id={id} class="visit" aria-labelledby={`${id}-title`}>
+  <div class="container visit__grid">
+    <div class="visit__main">
+      <SectionHeading id={id} kicker={t(lang, 'visit.kicker')} title={t(lang, 'visit.title')} lead={t(lang, 'visit.lead')} />
+      <OpenBadge lang={lang} size="lg" class="visit__badge" />
+
+      <dl class="visit__card" data-reveal>
+        <div class="visit__row">
+          <dt><Icon name="map" size={20} /> {t(lang, 'visit.place.label')}</dt>
+          <dd>{t(lang, 'visit.place.value')}</dd>
+        </div>
+        <div class="visit__row">
+          <dt><Icon name="clock" size={20} /> {t(lang, 'visit.hours.label')}</dt>
+          <dd>{t(lang, 'visit.hours.value')}</dd>
+        </div>
+        <div class="visit__row">
+          <dt><Icon name="phone" size={20} /> {t(lang, 'visit.contact.label')}</dt>
+          <dd><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+        </div>
+      </dl>
+
+      <div class="visit__actions" data-reveal-stagger>
+        <Button href={site.mapsUrl} variant="primary" icon="map" external lang={lang} block>{t(lang, 'visit.btn.map')}</Button>
+        <Button href={`tel:${site.phone}`} variant="secondary" icon="phone" block>{t(lang, 'visit.btn.call')}</Button>
+        <Button href={waLink(t(lang, 'wa.generic'))} variant="secondary" icon="whatsapp" external lang={lang} block>{t(lang, 'visit.btn.whatsapp')}</Button>
+        <Button href={`mailto:${site.email}`} variant="secondary" icon="mail" block>{t(lang, 'visit.btn.mail')}</Button>
+      </div>
+    </div>
+
+    <aside class="visit__side" aria-labelledby={`${id}-reviews`}>
+      <div class="visit__art" aria-hidden="true">
+        <div class="visit__disc"></div>
+        <div class="visit__pot" data-parallax="0.1"><Pot scoops={['bissap', 'gingembre', 'kenkeliba']} toppings={['chocolat']} size={260} /></div>
+      </div>
+      <div class="reviews" data-reveal>
+        <h3 id={`${id}-reviews`} class="reviews__lead">{t(lang, 'visit.reviews.lead')}</h3>
+        <p class="reviews__score">
+          <span class="reviews__value">{score}</span>
+          <span class="reviews__stars" data-reveal-stagger data-reveal="pop"><Stars count={5} /></span>
+          <span class="visually-hidden">{fill(t(lang, 'visit.reviews.stars'), { score })}</span>
+        </p>
+        <p class="reviews__count">{fill(t(lang, 'visit.reviews.count'), { n: site.reviews.count })}</p>
+        <ul class="reviews__tags" role="list">
+          {splitList(t(lang, 'visit.reviews.tags')).map((tag) => <li>{tag}</li>)}
+        </ul>
+        <ul class="visit__social" role="list">
+          <li><a class="icon-btn icon-btn--ink" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={24} /><span class="visually-hidden">{t(lang, 'visit.social.instagram')} {nt}</span></a></li>
+          <li><a class="icon-btn icon-btn--ink" href={site.facebook} target="_blank" rel="noopener"><Icon name="facebook" size={24} /><span class="visually-hidden">{t(lang, 'visit.social.facebook')} {nt}</span></a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

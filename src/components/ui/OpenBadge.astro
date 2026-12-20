@@ -1,0 +1,15 @@
+---
+// Badge d'ouverture (DESIGN_SPEC 2.11). Rendu statique sans JS ; open-status.ts calcule l'état à l'heure de Dakar.
+import type { Lang } from '../../lib/i18n';
+import { t } from '../../lib/i18n';
+interface Props { lang: Lang; size?: 'sm' | 'lg'; class?: string }
+const { lang, size = 'sm', class: cls } = Astro.props;
+---
+<p class:list={['open-badge', `open-badge--${size}`, cls]} data-open-badge data-state="static"
+  data-text-open={t(lang, 'badge.open')}
+  data-text-today={t(lang, 'badge.today')}
+  data-text-tomorrow={t(lang, 'badge.tomorrow')}
+  data-text-saturday={t(lang, 'badge.saturday')}>
+  <span class="open-badge__dot" aria-hidden="true"></span>
+  <span class="open-badge__text" data-open-badge-text>{t(lang, 'badge.static')}</span>
+</p>

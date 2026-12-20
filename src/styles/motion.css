@@ -1,0 +1,90 @@
+/* États d'animation, boutons qui fondent, curseur cuillère, sorties de fiches (Agent B). */
+@layer motion {
+  /* Anti-flash : seuls les éléments de l'intro sont masqués avant l'init (2,5 s max). */
+  .motion-pending [data-intro] { opacity: 0; }
+
+  /* Gouttelettes des coulures : masquées seulement quand GSAP est actif. */
+  .motion-ready [data-drop] { opacity: 0; }
+
+  /* ------------------------------------------------------------ Boutons qui fondent (2.13) */
+  .btn { --drip-color: var(--pg-cream); }
+  .btn--primary, .btn--whatsapp { --drip-color: var(--color-action-bg); }
+  .btn--ghost { --drip-color: transparent; }
+  .btn__drip {
+    position: absolute;
+    inset: auto 12% -14px 12%;
+    height: 18px;
+    pointer-events: none;
+    background:
+      radial-gradient(6px 12px at 16% 0, var(--drip-color) 96%, transparent 100%),
+      radial-gradient(8px 17px at 52% 0, var(--drip-color) 96%, transparent 100%),
+      radial-gradient(5px 10px at 84% 0, var(--drip-color) 96%, transparent 100%);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn__drip { transition: transform var(--dur-s) var(--ease-out); }
+    .btn--primary:hover, .btn--whatsapp:hover { --drip-color: var(--color-action-bg-hover); }
+    .btn--secondary:hover { --drip-color: var(--pg-white); }
+    .btn:hover .btn__drip,
+    .btn:focus-visible .btn__drip {
+      transform: scaleY(1);
+      transition: transform var(--dur-m) var(--ease-melt);
+    }
+    .btn:disabled .btn__drip { transform: scaleY(0); }
+  }
+
+  /* ------------------------------------------------------------ Curseur cuillère (2.14) */
+  .spoon-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-cursor);
+    width: 40px;
+    height: 40px;
+    margin: -6px 0 0 -6px; /* point chaud au bout de la cuillère */
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform;
+  }
+  .spoon-cursor svg { display: block; width: 40px; height: 40px; overflow: visible; transform-origin: 6px 6px; }
+  .spoon-cursor [data-spoon-scoop] { fill: var(--cursor-flavor, var(--pg-rose)); }
+  html.has-spoon, html.has-spoon * { cursor: none !important; }
+  html.has-spoon :is(input[type="text"], input[type="email"], input[type="tel"], input:not([type]), textarea, select) { cursor: text !important; }
+  html.has-spoon [contenteditable] { cursor: auto !important; }
+  @media (forced-colors: active) { .spoon-cursor { display: none; } }
+
+  /* ------------------------------------------------------------ Fiches parfums : sortie CSS */
+  /* L'ouverture est animée par GSAP quand il est actif, sinon par @starting-style. */
+  @media (prefers-reduced-motion: no-preference) {
+    .flavor-sheet {
+      transition:
+        opacity var(--dur-s) cubic-bezier(0.55, 0, 1, 0.45),
+        transform var(--dur-s) cubic-bezier(0.55, 0, 1, 0.45),
+        overlay var(--dur-s) allow-discrete,
+        display var(--dur-s) allow-discrete;
+    }
+    .flavor-sheet:not(:popover-open) { opacity: 0; transform: translateY(24px); }
+    .flavor-sheet::backdrop { transition: opacity var(--dur-s), overlay var(--dur-s) allow-discrete, display var(--dur-s) allow-discrete; }
+    .flavor-sheet:not(:popover-open)::backdrop { opacity: 0; }
+    html:not(.motion-ready) .flavor-sheet:popover-open {
+      transition: opacity var(--dur-l) var(--ease-out), transform var(--dur-l) var(--ease-out);
+    }
+    @starting-style {
+      html:not(.motion-ready) .flavor-sheet:popover-open { opacity: 0; transform: translateY(40px); }
+      .flavor-sheet:popover-open::backdrop { opacity: 0; }
+    }
+  }
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .flavor-sheet:not(:popover-open) { transform: scale(0.96); }
+    @starting-style {
+      html:not(.motion-ready) .flavor-sheet:popover-open { transform: scale(0.94); }
+    }
+  }
+
+  /* ------------------------------------------------------------ Repli sans GSAP : appui sur les cartes */
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.motion-ready) .flavor-card:active,
+    html:not(.motion-ready) .chip:active { transform: scale(0.96); }
+  }
+}

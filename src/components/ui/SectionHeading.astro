@@ -1,0 +1,11 @@
+---
+// En-tête de section : surtitre, H2 (id = {sectionId}-title pour aria-labelledby), chapeau facultatif.
+interface Props { id: string; kicker: string; title: string; lead?: string; class?: string; align?: 'start' | 'center' }
+const { id, kicker, title, lead, class: cls, align = 'start' } = Astro.props;
+---
+<header class:list={['section-heading', `section-heading--${align}`, cls]} data-reveal>
+  <p class="kicker">{kicker}</p>
+  <h2 id={`${id}-title`}>{title}</h2>
+  {lead && <p class="section-heading__lead">{lead}</p>}
+  <slot />
+</header>

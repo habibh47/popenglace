@@ -1,0 +1,181 @@
+---
+// Pot de glace illustré (cahier 5.4).
+// interactive : 3 emplacements et 3 toppings toujours présents (PotPreview, piloté par order.ts).
+// ghost : nombre de boules fantômes en pointillé (cartes de format de l'étape 1).
+import Scoop from './Scoop.astro';
+import { uid } from './_flavor';
+
+interface Props {
+  scoops?: string[];
+  toppings?: string[];
+  size?: number;
+  withSpoon?: boolean;
+  interactive?: boolean;
+  ghost?: number;
+  /** Contenant : pot (défaut), cornet, ou les deux (aperçu interactif, bascule par [data-format]). */
+  vessel?: 'pot' | 'cone' | 'both';
+  class?: string;
+}
+const {
+  scoops = [],
+  toppings = [],
+  size = 200,
+  withSpoon = false,
+  interactive = false,
+  ghost = 0,
+  vessel = interactive ? 'both' : 'pot',
+  class: cls,
+} = Astro.props;
+
+const clip = uid('potclip');
+const coneClip = uid('coneclip');
+const cone = 'M34 88 L166 88 L100 214 Z';
+const grid = [-60, -36, -12, 12, 36, 60, 84].map((k) => `M${100 + k - 70} 70 L${100 + k + 50} 230`).concat([-84, -60, -36, -12, 12, 36, 60].map((k) => `M${100 + k + 70} 70 L${100 + k - 50} 230`));
+const dots = uid('potdots');
+const cup = 'M30 92 L170 92 L152 206 Q150 214 140 214 L60 214 Q50 214 48 206 Z';
+// Emplacements : centre visuel de la boule et largeur (cahier 5.4)
+const SLOTS = [
+  { x: 44, y: 23.5, w: 112 },
+  { x: 50, y: -15.3, w: 100 },
+  { x: 56, y: -50.1, w: 88 },
+];
+const TOPPING_POS = [
+  'translate(100 44) scale(1) translate(-97 0)',
+  'translate(100 44) scale(1) translate(-97 0)',
+  'translate(100 6) scale(0.9) translate(-97 0)',
+  'translate(100 -28) scale(0.8) translate(-97 0)',
+];
+const list = scoops.slice(0, 3);
+const visibleCount = interactive ? 0 : list.length;
+const drawOrder = [2, 1, 0];
+const zig = 'M54 0 L72 14 L88 -2 L104 16 L122 0 L140 12';
+const millet: [number, number][] = [[62, 6], [70, -2], [78, 10], [86, 2], [94, 12], [100, -4], [108, 6], [116, 14], [122, 0], [130, 8], [84, 16], [110, -2]];
+const allToppings = ['chocolat', 'caramel', 'millet'];
+const spoonTop = list.length ? SLOTS[list.length - 1].y + 6 : 40;
+---
+<svg
+  class:list={['pot', `pot--${vessel}`, cls]}
+  viewBox="0 -70 200 290"
+  width={size}
+  height={Math.round((size * 290) / 200)}
+  aria-hidden="true"
+  focusable="false"
+  data-pot
+>
+  <defs>
+    <clipPath id={clip}><path d={cup} /></clipPath>
+    <clipPath id={coneClip}><path d={cone} /></clipPath>
+    <pattern id={dots} width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="3" fill="#FFC21A" />
+      <circle cx="18" cy="14" r="1.6" fill="#C2502A" />
+      <circle cx="12" cy="20" r="1.2" fill="#FFF6E6" />
+    </pattern>
+  </defs>
+
+  {withSpoon && list.length > 0 && (
+    <g class="pot__spoon" transform={`rotate(20 128 ${spoonTop})`}>
+      <path d={`M128 ${spoonTop + 26} L128 ${spoonTop - 70}`} class="pot__spoon-ink" />
+      <path d={`M128 ${spoonTop + 26} L128 ${spoonTop - 70}`} class="pot__spoon-wood" />
+    </g>
+  )}
+
+  <g class="pot__slots">
+    {drawOrder.map((i) => {
+      const s = SLOTS[i];
+      if (interactive) {
+        return (
+          <g data-slot={String(i)} data-flavor="" class="pot__slot" hidden>
+            <Scoop flavor="inherit" size={s.w} x={String(s.x)} y={String(s.y)} />
+          </g>
+        );
+      }
+      if (i < visibleCount) {
+        return (
+          <g data-slot={String(i)} data-flavor={list[i]} class="pot__slot">
+            <Scoop flavor={list[i]} size={s.w} x={String(s.x)} y={String(s.y)} />
+          </g>
+        );
+      }
+      if (i < ghost) {
+        return (
+          <g class="pot__ghost">
+            <Scoop flavor="inherit" size={s.w} x={String(s.x)} y={String(s.y)} />
+          </g>
+        );
+      }
+      return null;
+    })}
+  </g>
+
+  {vessel !== 'pot' && (
+    <g class="pot__cone">
+      <path class="pot__cone-fill" d={cone} />
+      <g class="pot__cone-grid" clip-path={`url(#${coneClip})`}>{grid.map((d) => <path d={d} />)}</g>
+      <path class="pot__cup-line" d={cone} />
+      <rect x="28" y="80" width="144" height="16" rx="8" class="pot__cone-rim" />
+    </g>
+  )}
+  {vessel !== 'cone' && (
+  <g class="pot__cup">
+    <path class="pot__cup-fill" d={cup} />
+    <g clip-path={`url(#${clip})`}>
+      <rect x="20" y="128" width="160" height="48" fill="#C8361B" />
+      <rect x="20" y="128" width="160" height="48" fill={`url(#${dots})`} />
+    </g>
+    <path class="pot__cup-line" d={cup} />
+    <circle cx="100" cy="152" r="16" class="pot__badge" />
+    <rect x="92" y="144" width="16" height="16" transform="rotate(45 100 152)" class="pot__diamond" />
+    <rect x="22" y="80" width="156" height="18" rx="9" class="pot__rim" />
+  </g>
+  )}
+
+  <g class="pot__toppings" data-toppings transform={TOPPING_POS[interactive ? 0 : Math.min(list.length, 3)]}>
+    {allToppings.map((id) => {
+      const show = interactive ? false : toppings.includes(id) && list.length > 0;
+      if (!interactive && !show) return null;
+      return (
+        <g data-topping={id} class={`pot__topping pot__topping--${id}`} hidden={!show}>
+          {id === 'chocolat' && (
+            <>
+              <path d={zig} class="pot__zig" style="stroke:#3A1F15;stroke-width:7" />
+              <path d="M69 10 L69 26 A4 4 0 0 0 77 26 L77 12 Z" fill="#3A1F15" />
+              <path d="M101 12 L101 22 A3.5 3.5 0 0 0 108 22 L108 14 Z" fill="#3A1F15" />
+            </>
+          )}
+          {id === 'caramel' && <path d={zig} class="pot__zig" transform="translate(-4 6)" style="stroke:#C9822B;stroke-width:6" />}
+          {id === 'millet' && (
+            <g class="pot__millet">
+              {millet.map(([x, y]) => <circle data-grain cx={x} cy={y} r="2.5" />)}
+            </g>
+          )}
+        </g>
+      );
+    })}
+  </g>
+</svg>
+
+<style is:global>
+  @layer interactive {
+    .pot { display: block; overflow: visible; max-width: 100%; height: auto; }
+    .pot [hidden] { display: none; }
+    .pot__cup-fill { fill: var(--pg-cream); }
+    .pot__cup-line { fill: none; stroke: var(--pg-ink); stroke-width: 4; stroke-linejoin: round; }
+    .pot__badge { fill: var(--pg-cream); stroke: var(--pg-ink); stroke-width: 2; }
+    .pot__diamond { fill: var(--pg-ink); }
+    .pot__rim { fill: var(--pg-cream-200); stroke: var(--pg-ink); stroke-width: 4; }
+    .pot__slot { --scoop: var(--pg-rose); --scoop-deep: var(--pg-rose-600); }
+    .pot__ghost .scoop__fill, .pot__ghost .scoop__shade, .pot__ghost .scoop__light { display: none; }
+    .pot__ghost .scoop__line { stroke-dasharray: 6 6; opacity: 0.4; }
+    .pot__zig { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .pot__millet circle { fill: #E8C46A; stroke: var(--pg-ink); stroke-width: 1.5; }
+    .pot__topping { transform-box: fill-box; transform-origin: 50% 0; }
+    .pot__cone-fill { fill: var(--pg-wafer); }
+    .pot__cone-grid path { stroke: #B8843F; stroke-width: 3; }
+    .pot__cone-rim { fill: #E2A95E; stroke: var(--pg-ink); stroke-width: 4; }
+    .pot--both .pot__cone { display: none; }
+    [data-format="cornet"] .pot--both .pot__cone { display: inline; }
+    [data-format="cornet"] .pot--both .pot__cup { display: none; }
+    .pot__spoon-ink { stroke: var(--pg-ink); stroke-width: 11; stroke-linecap: round; }
+    .pot__spoon-wood { stroke: var(--pg-wood); stroke-width: 7; stroke-linecap: round; }
+  }
+</style>

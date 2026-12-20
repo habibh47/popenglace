@@ -1,0 +1,187 @@
+---
+// Module « Compose ton pot » (cahier 4). Logique : src/scripts/order.ts.
+import Pot from '../svg/Pot.astro';
+import PotPreview from './PotPreview.astro';
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { FLAVORS } from '../svg/_flavor';
+import { ti, interactiveText, type Lang } from '../../i18n/interactive';
+import { t } from '../../lib/i18n';
+import { waLink } from '../../lib/whatsapp';
+import { formatPrice } from '../../lib/format';
+import order from '../../data/order.json';
+import '../../styles/interactive.css';
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const orderable = FLAVORS.filter((f) => f.orderable);
+const def = order.formats.find((f) => f.id === order.defaultFormat) ?? order.formats[0];
+const scoopsLabel = (n: number) => (n === 1 ? ti(lang, 'order.scoops.one') : ti(lang, 'order.scoops.upTo', { n }));
+const priceLabel = (p: number | null) => (p == null ? ti(lang, 'order.price.short') : formatPrice(p, lang));
+
+// Configuration transmise au script (sans les champs _todo, textes de la langue courante uniquement).
+const strip = (o: unknown): unknown =>
+  Array.isArray(o)
+    ? o.map(strip)
+    : o && typeof o === 'object'
+      ? Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [k, strip(v)]))
+      : o;
+const texts = Object.fromEntries(
+  Object.entries(interactiveText)
+    .filter(([k]) => k.startsWith('order.') || k === 'flavors.sheet.added')
+    .map(([k, v]) => [k, v[lang]]),
+);
+const config = {
+  lang,
+  order: strip(order),
+  flavors: orderable.map((f) => ({ id: f.id, name: f.name })),
+  texts,
+};
+const p = (k: string) => `${id}-${k}`;
+---
+<section id={id} class="composer" data-composer data-format={def.id} aria-labelledby={`${id}-title`}>
+  <div class="container composer__inner">
+    <SectionHeading id={id} kicker={ti(lang, 'order.kicker')} title={ti(lang, 'order.title')} lead={ti(lang, 'order.lead')} class="composer__head" />
+
+    <noscript>
+      <div class="composer__noscript">
+        <p>{ti(lang, 'order.noscript')}</p>
+        <Button href={waLink(t(lang, 'wa.generic'))} variant="whatsapp" size="lg" external lang={lang}>{ti(lang, 'order.noscript.cta')}</Button>
+      </div>
+    </noscript>
+
+    <form class="composer__form" novalidate data-order-form>
+      <div class="composer__steps">
+        <fieldset class="step">
+          <legend class="step__legend"><span class="step__num" aria-hidden="true">1</span>{ti(lang, 'order.step1')}</legend>
+          <div class="sizes">
+            {order.formats.map((f) => (
+              <label class="size-card">
+                <input class="size-card__input" type="radio" name="format" value={f.id} checked={f.id === def.id} />
+                <span class="size-card__art"><Pot ghost={f.scoops} size={64} vessel={f.id === 'cornet' ? 'cone' : 'pot'} /></span>
+                <span class="size-card__label">{f.label[lang]}</span>
+                <span class="size-card__scoops">{scoopsLabel(f.scoops)}</span>
+                <span class="size-card__price">{priceLabel(f.price)}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend class="step__legend"><span class="step__num" aria-hidden="true">2</span>{ti(lang, 'order.step2')}</legend>
+          <p class="step__help" id={p('help')} data-help>{ti(lang, 'order.step2.help', { max: def.scoops })}</p>
+          <div class="chips" data-flavor-chips>
+            {orderable.map((f, i) => (
+              <button
+                type="button"
+                class="chip flavor-chip"
+                data-flavor={f.id}
+                data-cursor="scoop"
+                aria-describedby={i === 0 ? `${p('help')} ${p('err-scoops')}` : p('help')}
+                style={`--scoop: var(--flavor-${f.id});`}
+              >
+                <span class="chip__dot" aria-hidden="true"></span>
+                {f.name[lang]}
+              </button>
+            ))}
+          </div>
+          <ul class="picked" data-picked role="list"></ul>
+          <p class="field-error" id={p('err-scoops')} data-error="scoops" hidden>{ti(lang, 'order.err.scoops')}</p>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend class="step__legend"><span class="step__num" aria-hidden="true">3</span>{ti(lang, 'order.step3')}</legend>
+          <p class="step__help">{ti(lang, 'order.step3.help')}</p>
+          <div class="chips">
+            {order.toppings.map((tp) => (
+              <label class="chip topping-chip" style={`--scoop: ${tp.color};`}>
+                <input class="chip__input" type="checkbox" name="topping" value={tp.id} />
+                <span class="chip__dot" aria-hidden="true"></span>
+                {tp.label[lang]}
+              </label>
+            ))}
+          </div>
+          <div class="step__actions">
+            <Button type="button" variant="secondary" size="md" attrs={{ 'data-add-pot': '', 'aria-describedby': p('err-maxpots') }}>
+              {ti(lang, 'order.addPot')}
+            </Button>
+            <p class="field-error" id={p('err-maxpots')} data-error="maxPots" hidden>{ti(lang, 'order.err.maxPots')}</p>
+          </div>
+          <ol class="pot-list pot-list--inline" data-pot-list role="list"></ol>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend class="step__legend"><span class="step__num" aria-hidden="true">4</span>{ti(lang, 'order.step4')}</legend>
+          <div class="fulfillment">
+            {order.fulfillment.map((f) => (
+              <label class="ful-card">
+                <input class="ful-card__input" type="radio" name="fulfillment" value={f.id} checked={f.id === 'retrait'} aria-describedby={p('err-cornet')} />
+                <span class="ful-card__label">{f.label[lang]}</span>
+                {f.towns.length > 0 && <span class="ful-card__towns">{f.towns.join(', ')}</span>}
+                {f.id === 'retrait' ? (
+                  <span class="ful-card__towns">{ti(lang, 'order.pickupHint')}</span>
+                ) : (
+                  <>
+                    {f.fee != null && <span class="ful-card__towns">{ti(lang, 'order.fee', { amount: formatPrice(f.fee, lang) })}</span>}
+                    <span class="ful-card__towns">{ti(lang, 'order.cornet.noDelivery')}</span>
+                  </>
+                )}
+              </label>
+            ))}
+          </div>
+          <p class="field-error" id={p('err-cornet')} data-error="cornet" hidden>{ti(lang, 'order.err.cornet')}</p>
+          <div class="field" data-address-field hidden>
+            <label class="field__label" for={p('address')}>{ti(lang, 'order.address')}</label>
+            <input class="field__input" id={p('address')} name="address" type="text" maxlength="120" autocomplete="street-address" aria-describedby={p('err-address')} />
+            <p class="field-error" id={p('err-address')} data-error="address" hidden>{ti(lang, 'order.err.address')}</p>
+          </div>
+          <fieldset class="days" aria-describedby={p('slot')}>
+            <legend class="field__label">{ti(lang, 'order.day')}</legend>
+            <div class="chips" data-days></div>
+            <p class="step__help" id={p('slot')}>{ti(lang, 'order.slot')}</p>
+            <p class="field-error" id={p('err-day')} data-error="day" hidden>{ti(lang, 'order.err.day')}</p>
+          </fieldset>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend class="step__legend"><span class="step__num" aria-hidden="true">5</span>{ti(lang, 'order.step5')}</legend>
+          <div class="field">
+            <label class="field__label visually-hidden" for={p('name')}>{ti(lang, 'order.step5')}</label>
+            <input class="field__input" id={p('name')} name="name" type="text" maxlength="40" autocomplete="given-name" required aria-describedby={p('err-name')} />
+            <p class="field-error" id={p('err-name')} data-error="name" hidden>{ti(lang, 'order.err.name')}</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for={p('note')}>{ti(lang, 'order.note')}</label>
+            <textarea class="field__input field__input--area" id={p('note')} name="note" maxlength="200" rows="3"></textarea>
+          </div>
+          <p class="composer__reassure composer__reassure--mobile">{ti(lang, 'order.reassure')}</p>
+        </fieldset>
+      </div>
+
+      <aside class="composer__summary" data-summary>
+        <PotPreview lang={lang} max={def.scoops} />
+        <div class="composer__summary-info">
+          <p class="composer__pots" data-pots-count hidden></p>
+          <ol class="pot-list pot-list--panel" data-pot-list role="list"></ol>
+          <p class="composer__total" data-total>{ti(lang, 'order.price')}</p>
+          <p class="composer__price" data-total-note hidden>{ti(lang, 'order.total.noToppings')}</p>
+        </div>
+        <Button type="submit" variant="whatsapp" size="lg" class="composer__send" attrs={{ 'data-send': '' }}>
+          <span class="composer__send-short">{ti(lang, 'order.send.short')}</span>
+          <span class="composer__send-long">{ti(lang, 'order.send')}</span>
+        </Button>
+        <p class="composer__reassure composer__reassure--panel">{ti(lang, 'order.reassure')}</p>
+      </aside>
+
+      <p class="visually-hidden" aria-live="polite" data-live></p>
+    </form>
+  </div>
+  <script is:inline type="application/json" data-order-config set:html={JSON.stringify(config)} />
+</section>
+
+<script>
+  import '../../scripts/order';
+</script>

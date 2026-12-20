@@ -1,0 +1,75 @@
+---
+// Événements (DESIGN_SPEC 2.8). Prix tirés de site.json, un message WhatsApp prérempli par formule.
+import type { Lang } from '../../lib/i18n';
+import { t, fill, splitList } from '../../lib/i18n';
+import { formatPrice } from '../../lib/format';
+import { waLink } from '../../lib/whatsapp';
+import site from '../../data/site.json';
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import WaxPattern from '../svg/WaxPattern.astro';
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+
+const keyOf: Record<string, string> = { simple: 'simple', complete: 'complete', gourmet: 'gourmet' };
+const packages = site.events.map((e) => {
+  const k = keyOf[e.id];
+  const name = t(lang, `events.${k}.name`);
+  const price = formatPrice(e.price, lang);
+  const message = fill(t(lang, 'events.wa'), { formule: name, prix: price });
+  return { id: e.id, name, price, points: splitList(t(lang, `events.${k}.points`)), href: waLink(message), featured: e.id === 'gourmet' };
+});
+
+// Carte événement : pastilles de couleur (tokens --flavor-*).
+const menu = [
+  { id: 'konkoron', fr: 'Konkoron', en: 'Konkoron' },
+  { id: 'riz-toaste', fr: 'Riz toasté', en: 'Toasted rice' },
+  { id: 'choco-bouye', fr: 'Choco-bouye', en: 'Choco-bouye' },
+  { id: 'cafe-touba', fr: 'Café', en: 'Coffee' },
+  { id: 'tigg-digge', fr: 'Tigg digge', en: 'Tigg digge' },
+  { id: 'sorbet-saison', fr: 'Sorbet de saison', en: 'Seasonal sorbet' }
+];
+---
+<section id={id} class="events" aria-labelledby={`${id}-title`}>
+  <WaxPattern variant="dots" opacity={0.14} />
+  <div class="container events__inner">
+    <SectionHeading id={id} kicker={t(lang, 'events.kicker')} title={t(lang, 'events.title')} lead={t(lang, 'events.lead')} class="events__heading" />
+
+    <ul class="events__cards" data-reveal-stagger role="list">
+      {packages.map((p) => (
+        <li class:list={['event-card', p.featured && 'event-card--featured']}>
+          {p.featured && <p class="event-card__badge">{t(lang, 'events.gourmet.badge')}</p>}
+          <h3 class="event-card__name">{p.name}</h3>
+          <p class="event-card__price">{p.price}</p>
+          <ul class="event-card__points">
+            {p.points.map((pt) => <li>{pt}</li>)}
+          </ul>
+          <Button href={p.href} variant="whatsapp" size="lg" external block lang={lang} class="event-card__cta">
+            {t(lang, 'events.cta')}<span class="visually-hidden">, {p.name}</span>
+          </Button>
+        </li>
+      ))}
+    </ul>
+
+    <div class="events__info">
+      <div class="info-block" data-reveal>
+        <h3>{t(lang, 'events.included.title')}</h3>
+        <ul class="check-list">
+          {splitList(t(lang, 'events.included.points')).map((pt) => <li>{pt}</li>)}
+        </ul>
+        <p class="info-block__note">{t(lang, 'events.included.note')}</p>
+      </div>
+      <div class="info-block" data-reveal>
+        <h3>{t(lang, 'events.menu.title')}</h3>
+        <ul class="flavor-chips" role="list">
+          {menu.map((m) => (
+            <li class="flavor-chip" style={`--chip: var(--flavor-${m.id})`}>
+              <span class="flavor-chip__dot" aria-hidden="true"></span>{m[lang]}
+            </li>
+          ))}
+        </ul>
+        <p class="info-block__note">{t(lang, 'events.menu.lead')}</p>
+      </div>
+    </div>
+  </div>
+</section>

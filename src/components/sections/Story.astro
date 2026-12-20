@@ -1,0 +1,75 @@
+---
+// Notre histoire (DESIGN_SPEC 2.7). Carrousel natif scroll-snap ; épinglage horizontal desktop par motion.ts (B).
+import type { Lang } from '../../lib/i18n';
+import { t } from '../../lib/i18n';
+import Icon from '../ui/Icon.astro';
+import ConeFan from '../svg/ConeFan.astro';
+import Tub from '../svg/Tub.astro';
+import Scoop from '../svg/Scoop.astro';
+import Pot from '../svg/Pot.astro';
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+---
+<section id={id} class="story" data-hscroll aria-labelledby={`${id}-title`}>
+  <!-- En-tête mobile (masqué à partir de 64rem, où le panneau titre de la piste prend le relais) -->
+  <header class="container story__head" data-reveal>
+    <p class="kicker">{t(lang, 'story.kicker')}</p>
+    <h2 id={`${id}-title`}>{t(lang, 'story.title')}</h2>
+  </header>
+  <div class="story__track" data-hscroll-track>
+    <div class="story__intro" aria-hidden="true">
+      <p class="kicker">{t(lang, 'story.kicker')}</p>
+      <p class="story__intro-title">{t(lang, 'story.title')}</p>
+      <p class="story__hint">{t(lang, 'story.hint')} <Icon name="arrow" size={20} /></p>
+    </div>
+
+    <article class="story__panel" data-hscroll-panel>
+      <div class="story__art" data-parallax="0.15"><ConeFan class="story__fan" /></div>
+      <h3>{t(lang, 'story.p1.title')}</h3>
+      <p>{t(lang, 'story.p1.text')}</p>
+    </article>
+
+    <article class="story__panel" data-hscroll-panel>
+      <div class="story__art" data-parallax="0.15"><Tub flavor="bissap" /></div>
+      <h3>{t(lang, 'story.p2.title')}</h3>
+      <p>{t(lang, 'story.p2.text')}</p>
+    </article>
+
+    <article class="story__panel" data-hscroll-panel>
+      <div class="story__art story__art--leaves" data-parallax="0.15">
+        <Scoop flavor="kenkeliba" size={110} />
+        <svg class="story__leaves" viewBox="0 0 120 40" width="120" height="40" aria-hidden="true" focusable="false">
+          <use href="#ing-kenkeliba" x="0" y="0" width="40" height="40" />
+          <use href="#ing-kenkeliba" x="40" y="0" width="40" height="40" />
+          <use href="#ing-kenkeliba" x="80" y="0" width="40" height="40" />
+        </svg>
+      </div>
+      <h3>{t(lang, 'story.p3.title')}</h3>
+      <p>{t(lang, 'story.p3.text')}</p>
+    </article>
+
+    <article class="story__panel" data-hscroll-panel>
+      <div class="story__art" data-parallax="0.15"><Scoop flavor="kola" size={110} /></div>
+      <h3>{t(lang, 'story.p4.title')}</h3>
+      <p>{t(lang, 'story.p4.before')}<cite>{t(lang, 'story.p4.cite')}</cite>{t(lang, 'story.p4.after')}</p>
+    </article>
+
+    <article class="story__panel" data-hscroll-panel>
+      <div class="story__art" data-parallax="0.15"><Pot scoops={['baobab', 'tigg-digge']} size={110} /></div>
+      <h3>{t(lang, 'story.p5.title')}</h3>
+      <p>{t(lang, 'story.p5.text')}</p>
+    </article>
+  </div>
+
+  <div class="container story__controls">
+    <p class="story__hint story__hint--mobile"><Icon name="arrow" size={18} /> {t(lang, 'story.hint')}</p>
+    <div class="story__buttons">
+      <button type="button" class="icon-btn icon-btn--ink" data-hscroll-prev>
+        <Icon name="arrow-left" size={22} /><span class="visually-hidden">{t(lang, 'story.prev')}</span>
+      </button>
+      <button type="button" class="icon-btn icon-btn--ink" data-hscroll-next>
+        <Icon name="arrow" size={22} /><span class="visually-hidden">{t(lang, 'story.next')}</span>
+      </button>
+    </div>
+  </div>
+</section>

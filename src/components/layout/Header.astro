@@ -1,0 +1,57 @@
+---
+// Header sticky (DESIGN_SPEC 2.2). Menu mobile en Popover natif, fonctionne sans JS.
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo_round.png';
+import type { Lang } from '../../lib/i18n';
+import { t, localeHref, sectionIds } from '../../lib/i18n';
+import { waLink } from '../../lib/whatsapp';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ids = sectionIds(lang);
+const links = [
+  { href: `#${ids.parfums}`, label: t(lang, 'nav.parfums') },
+  { href: `#${ids.commander}`, label: t(lang, 'nav.commander') },
+  { href: `#${ids.histoire}`, label: t(lang, 'nav.histoire') },
+  { href: `#${ids.evenements}`, label: t(lang, 'nav.evenements') },
+  { href: `#${ids.venir}`, label: t(lang, 'nav.venir') }
+];
+---
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="site-header__logo" href={localeHref(lang)}>
+      <Image src={logo} widths={[88, 112]} sizes="(min-width: 64rem) 56px, 44px" format="webp" width={56} height={56}
+        loading="eager" decoding="async" alt={t(lang, 'logo.alt')} />
+    </a>
+
+    <nav class="site-nav" aria-label={t(lang, 'nav.label')}>
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <LangSwitch lang={lang} class="site-header__lang" />
+      <Button href={waLink(t(lang, 'wa.generic'))} variant="whatsapp" size="md" external lang={lang} class="site-header__cta">
+        {t(lang, 'cta.order')}
+      </Button>
+      <button class="icon-btn site-header__menu-btn" type="button" popovertarget="menu" aria-label={t(lang, 'menu.open')}>
+        <Icon name="menu" size={24} />
+      </button>
+    </div>
+  </div>
+
+  <nav id="menu" popover class="mobile-menu" aria-label={t(lang, 'nav.label')}>
+    <button class="icon-btn mobile-menu__close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label={t(lang, 'menu.close')}>
+      <Icon name="close" size={24} />
+    </button>
+    <ul class="mobile-menu__list">
+      {links.map((l) => <li><a href={l.href} data-menu-link>{l.label}</a></li>)}
+    </ul>
+    <div class="mobile-menu__foot">
+      <LangSwitch lang={lang} full class="mobile-menu__lang" />
+    </div>
+  </nav>
+</header>

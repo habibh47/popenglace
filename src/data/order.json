@@ -1,0 +1,24 @@
+{
+  "_todo": "Prix des formats et frais de livraison confirmés par Popenglace le 20/12/2026. Restent à confirmer : prix des toppings (tant qu'il vaut null, le total est indiqué hors toppings), contenance exacte des formats, livraisons le samedi et le dimanche de 14 h à 18 h.",
+  "whatsappNumber": "221771916346",
+  "currency": "F CFA",
+  "maxPots": 6,
+  "formats": [
+    { "id": "cornet", "scoops": 2, "deliverable": false, "label": { "fr": "Cornet", "en": "Cone" }, "price": 2500, "_note": "1 à 2 parfums ; non livrable (chaîne du froid)" },
+    { "id": "pot", "scoops": 3, "deliverable": true, "label": { "fr": "Pot", "en": "Tub" }, "price": 3000, "_note": "jusqu'à 3 parfums ; seul format livrable" }
+  ],
+  "defaultFormat": "pot",
+  "toppings": [
+    { "id": "chocolat", "label": { "fr": "Sirop de chocolat", "en": "Chocolate syrup" }, "color": "#3A1F15", "price": null, "allergens": ["milk", "soy"] },
+    { "id": "millet", "label": { "fr": "Croustillant au millet", "en": "Millet crunch" }, "color": "#E8C46A", "price": null, "allergens": ["gluten"] },
+    { "id": "caramel", "label": { "fr": "Caramel", "en": "Caramel" }, "color": "#C9822B", "price": null, "allergens": ["milk"] }
+  ],
+  "fulfillment": [
+    { "id": "retrait", "label": { "fr": "Retrait au Bougainvillier, Popenguine", "en": "Pick up at Le Bougainvillier, Popenguine" }, "towns": [], "fee": 0 },
+    { "id": "livraison", "label": { "fr": "Livraison Popenguine et alentours", "en": "Delivery in Popenguine and nearby" }, "towns": [], "fee": 1000 }
+  ],
+  "days": ["sat", "sun"],
+  "daysOffered": 4,
+  "slot": { "from": "14:00", "to": "18:00" },
+  "_todoDays": "Confirmer que les livraisons se font aussi le samedi et le dimanche, de 14 h à 18 h."
+}

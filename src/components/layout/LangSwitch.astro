@@ -1,0 +1,15 @@
+---
+import type { Lang } from '../../lib/i18n';
+import { t, localeHref, otherLang } from '../../lib/i18n';
+interface Props { lang: Lang; class?: string; full?: boolean }
+const { lang, class: cls, full = false } = Astro.props;
+const other = otherLang(lang);
+---
+<a class:list={['lang-switch', cls]} href={localeHref(other)} hreflang={other} lang={other}>
+  {full ? t(lang, 'lang.switch') : (
+    <>
+      <span aria-hidden="true">{other.toUpperCase()}</span>
+      <span class="visually-hidden">{t(lang, 'lang.switch')}</span>
+    </>
+  )}
+</a>

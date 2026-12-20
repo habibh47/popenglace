@@ -1,0 +1,16 @@
+---
+// Aperçu animé du pot en cours (cahier 5.4) : 3 emplacements, 3 toppings, compteur.
+import Pot from '../svg/Pot.astro';
+import { ti, type Lang } from '../../i18n/interactive';
+
+interface Props {
+  lang: Lang;
+  max?: number;
+  class?: string;
+}
+const { lang, max = 2, class: cls } = Astro.props;
+---
+<div class:list={['pot-preview', cls]} data-pot-preview>
+  <div class="pot-preview__art"><Pot interactive size={280} /></div>
+  <output class="pot-preview__counter" data-counter aria-live="off">{ti(lang, 'order.counter', { n: 0, max })}</output>
+</div>

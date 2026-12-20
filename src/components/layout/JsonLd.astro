@@ -1,0 +1,49 @@
+---
+// JSON-LD IceCreamShop (DESIGN_SPEC 6.3). Pas d'aggregateRating, priceRange ni streetAddress.
+import type { Lang } from '../../lib/i18n';
+import site from '../../data/site.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const towns = ['Popenguine', 'Ndayane', 'Guéréo', 'Kirène'];
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'IceCreamShop',
+  '@id': 'https://popenglace.sn/#shop',
+  name: 'Popenglace',
+  url: fr ? 'https://popenglace.sn/' : 'https://popenglace.sn/en/',
+  inLanguage: lang,
+  description: fr
+    ? 'Glacier artisanal en petites séries à Popenguine, sur la Petite Côte du Sénégal. Glaces maison aux ingrédients locaux : bissap, baobab, kenkeliba, café touba, tigg digge, gingembre.'
+    : "Small batch ice cream shop in Popenguine, on Senegal's Petite Côte. Homemade ice cream with local ingredients: bissap, baobab, kinkeliba, café Touba, peanut, ginger.",
+  slogan: fr ? 'Fait à Popenguine avec passion' : 'Made in Popenguine with love',
+  logo: 'https://popenglace.sn/logo-512.png',
+  image: ['https://popenglace.sn/og/og.jpg'],
+  telephone: site.phone,
+  email: site.email,
+  foundingDate: '2021-05-16',
+  founder: { '@type': 'Person', name: 'Ayesha Harruna Attah' },
+  servesCuisine: fr ? ['Glaces artisanales', 'Sorbets'] : ['Artisanal ice cream', 'Sorbets'],
+  currenciesAccepted: 'XOF',
+  address: { '@type': 'PostalAddress', streetAddress: 'Le Bougainvillier', addressLocality: 'Popenguine', addressRegion: 'Thiès', addressCountry: 'SN' },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  hasMap: site.mapsUrl,
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['https://schema.org/Saturday', 'https://schema.org/Sunday'],
+      opens: '14:00',
+      closes: '18:00'
+    }
+  ],
+  areaServed: towns.map((name) => ({ '@type': 'City', name })),
+  potentialAction: {
+    '@type': 'OrderAction',
+    target: `https://wa.me/${site.whatsapp}`,
+    deliveryMethod: ['http://purl.org/goodrelations/v1#DeliveryModePickUp', 'http://purl.org/goodrelations/v1#DeliveryModeOwnFleet']
+  },
+  sameAs: [site.instagram, site.facebook, site.mapsUrl]
+};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" set:html={json} />

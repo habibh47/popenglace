@@ -1,0 +1,64 @@
+---
+// Boule de glace (cahier 5.2). Couleur via --scoop et --scoop-deep.
+// flavor="inherit" : ne pose pas de couleur (héritée d'un parent, utilisé par PotPreview).
+import { flavorStyle, SPECKLED } from './_flavor';
+
+interface Props {
+  flavor: string;
+  size?: number;
+  texture?: 'none' | 'specks' | 'swirl';
+  class?: string;
+  [key: string]: unknown;
+}
+const { flavor, size = 120, texture, class: cls, ...rest } = Astro.props;
+const tex = texture ?? (SPECKLED.includes(flavor) ? 'specks' : 'none');
+const height = Math.round((size * 110) / 120 * 10) / 10;
+const body =
+  'M14 70 C6 34 30 8 60 8 C90 8 114 34 106 70 A6.6 7 0 0 1 92.9 74 A6.6 7 0 0 1 79.7 71 A6.6 7 0 0 1 66.6 75 A6.6 7 0 0 1 53.4 72 A6.6 7 0 0 1 40.3 74 A6.6 7 0 0 1 27.1 71 A6.6 7 0 0 1 14.0 70 Z';
+const specks: [number, number][] = [[30, 46], [52, 30], [74, 40], [88, 60], [46, 64], [66, 72]];
+---
+<svg
+  class:list={['scoop', `scoop--${tex}`, cls]}
+  viewBox="0 0 120 110"
+  width={size}
+  height={height}
+  style={flavorStyle(flavor)}
+  aria-hidden="true"
+  focusable="false"
+  {...rest}
+>
+  <g class="scoop__body">
+    <path class="scoop__fill" d={body} />
+    <path class="scoop__shade" d="M64 72 Q98 66 102 40 Q108 64 92 72 Q80 76 64 72 Z" />
+    <ellipse class="scoop__light" cx="42" cy="34" rx="13" ry="8" transform="rotate(-28 42 34)" />
+    <g class="scoop__specks">
+      {specks.map(([x, y]) => <circle cx={x} cy={y} r="1.8" />)}
+    </g>
+    {tex === 'swirl' && (
+      <g class="scoop__swirl">
+        <path d="M24 40 C40 52 58 30 78 44 S100 46 98 58" />
+        <path class="scoop__swirl-drip" d="M93 57 L93 72 A4 4 0 0 0 101 72 L101 57 Z" />
+      </g>
+    )}
+    <path class="scoop__line" d={body} />
+  </g>
+</svg>
+
+<style is:global>
+  @layer interactive {
+    .scoop { display: block; overflow: visible; }
+    .scoop__body { transform-box: fill-box; transform-origin: 50% 90%; }
+    .scoop__fill { fill: var(--scoop, var(--pg-rose)); }
+    .scoop__line { fill: none; stroke: var(--pg-ink, #1F0E08); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .scoop__shade { fill: var(--scoop-deep, var(--pg-ink)); opacity: 0.25; }
+    .scoop__light { fill: #fff; opacity: 0.45; }
+    .scoop__specks { display: none; fill: var(--scoop-deep, var(--pg-ink)); opacity: 0.5; }
+    .scoop--specks .scoop__specks,
+    [data-flavor="tigg-digge"] > .scoop .scoop__specks,
+    [data-flavor="cafe-touba"] > .scoop .scoop__specks,
+    [data-flavor="riz-toaste"] > .scoop .scoop__specks,
+    [data-flavor="choco-bouye"] > .scoop .scoop__specks { display: inline; }
+    .scoop__swirl path:first-child { fill: none; stroke: #3A1F15; stroke-width: 6; stroke-linecap: round; }
+    .scoop__swirl-drip { fill: #3A1F15; }
+  }
+</style>

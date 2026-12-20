@@ -1,0 +1,39 @@
+---
+// Assemblage de la page d'accueil (DESIGN_SPEC 2.1). Même composant pour / et /en/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../lib/i18n';
+import { t, sectionIds } from '../lib/i18n';
+import Header from './layout/Header.astro';
+import Footer from './layout/Footer.astro';
+import StickyOrderBar from './layout/StickyOrderBar.astro';
+import Hero from './sections/Hero.astro';
+import Story from './sections/Story.astro';
+import Events from './sections/Events.astro';
+import Visit from './sections/Visit.astro';
+import FlavorShowcase from './interactive/FlavorShowcase.astro';
+import OrderComposer from './interactive/OrderComposer.astro';
+import DripDivider from './svg/DripDivider.astro';
+import IngredientSprite from './svg/IngredientSprite.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ids = sectionIds(lang);
+---
+<BaseLayout lang={lang}>
+  <IngredientSprite />
+  <a class="skip-link" href="#contenu">{t(lang, 'skip')}</a>
+  <Header lang={lang} />
+  <main id="contenu" tabindex="-1">
+    <Hero lang={lang} />
+    <FlavorShowcase lang={lang} id={ids.parfums} />
+    <DripDivider from="cream" to="rose-100" seed={2} />
+    <OrderComposer lang={lang} id={ids.commander} />
+    <DripDivider from="rose-100" to="cream-200" seed={4} />
+    <Story lang={lang} id={ids.histoire} />
+    <Events lang={lang} id={ids.evenements} />
+    <DripDivider from="wax" to="cream" seed={6} />
+    <Visit lang={lang} id={ids.venir} />
+    <DripDivider from="cream" to="cacao" seed={8} />
+  </main>
+  <Footer lang={lang} />
+  <StickyOrderBar lang={lang} />
+</BaseLayout>

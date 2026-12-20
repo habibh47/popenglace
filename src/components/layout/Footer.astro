@@ -1,0 +1,61 @@
+---
+// Footer (DESIGN_SPEC 2.10).
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo_round.png';
+import cones from '../../assets/generated/cones-line-cream.png';
+import type { Lang } from '../../lib/i18n';
+import { t, fill, sectionIds } from '../../lib/i18n';
+import { waLink } from '../../lib/whatsapp';
+import site from '../../data/site.json';
+import Icon from '../ui/Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ids = sectionIds(lang);
+const year = new Date().getFullYear();
+const nt = t(lang, 'newtab');
+const links = [
+  { href: `#${ids.parfums}`, label: t(lang, 'nav.parfums') },
+  { href: `#${ids.commander}`, label: t(lang, 'nav.commander') },
+  { href: `#${ids.histoire}`, label: t(lang, 'nav.histoire') },
+  { href: `#${ids.evenements}`, label: t(lang, 'nav.evenements') },
+  { href: `#${ids.venir}`, label: t(lang, 'nav.venir') }
+];
+---
+<footer class="site-footer">
+  <Image src={cones} width={556} height={308} format="webp" loading="lazy" decoding="async" alt="" class="site-footer__decor" aria-hidden="true" />
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Image src={logo} widths={[72, 144]} sizes="72px" width={72} height={72} format="webp" loading="lazy" decoding="async" alt="Popenglace" class="site-footer__logo" />
+      <p class="site-footer__signature">{t(lang, 'footer.signature')}</p>
+      <p class="site-footer__bye">{t(lang, 'footer.bye')}</p>
+    </div>
+    <nav class="site-footer__col" aria-labelledby="footer-nav-title">
+      <h2 class="site-footer__title" id="footer-nav-title">{t(lang, 'footer.nav')}</h2>
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="#top">{t(lang, 'footer.top')}</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">{t(lang, 'footer.contact')}</h2>
+      <ul>
+        <li><a href={`tel:${site.phone}`}><Icon name="phone" size={18} /> {site.phoneDisplay}</a></li>
+        <li><a href={waLink(t(lang, 'wa.generic'))} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp<span class="visually-hidden"> {nt}</span></a></li>
+        <li><a href={`mailto:${site.email}`}><Icon name="mail" size={18} /> {site.email}</a></li>
+        <li><a href={site.mapsUrl} target="_blank" rel="noopener"><Icon name="map" size={18} /> {t(lang, 'visit.place.value')}<span class="visually-hidden"> {nt}</span></a></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">{t(lang, 'footer.follow')}</h2>
+      <ul class="site-footer__social">
+        <li><a class="icon-btn icon-btn--cream" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={24} /><span class="visually-hidden">{t(lang, 'visit.social.instagram')} {nt}</span></a></li>
+        <li><a class="icon-btn icon-btn--cream" href={site.facebook} target="_blank" rel="noopener"><Icon name="facebook" size={24} /><span class="visually-hidden">{t(lang, 'visit.social.facebook')} {nt}</span></a></li>
+      </ul>
+      <LangSwitch lang={lang} full class="site-footer__lang" />
+    </div>
+  </div>
+  <div class="container site-footer__legal">
+    <p>{fill(t(lang, 'footer.legal'), { year })}</p>
+  </div>
+</footer>

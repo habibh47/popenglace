@@ -1,0 +1,47 @@
+---
+// Hero « Falaise fondante » (DESIGN_SPEC 2.3). L'image LCP est waffle.jpg.
+import { Picture } from 'astro:assets';
+import waffle from '../../assets/waffle.jpg';
+import type { Lang } from '../../lib/i18n';
+import { t, sectionIds } from '../../lib/i18n';
+import Button from '../ui/Button.astro';
+import OpenBadge from '../ui/OpenBadge.astro';
+import ConeFan from '../svg/ConeFan.astro';
+import StrataDrip from '../svg/StrataDrip.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ids = sectionIds(lang);
+---
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <ConeFan intro withWord class="hero__fan" />
+      <p class="kicker hero__kicker">{t(lang, 'hero.kicker')}</p>
+      <h1 id="hero-title" class="hero__title">{t(lang, 'hero.title')}</h1>
+      <p class="hero__lead">{t(lang, 'hero.lead')}</p>
+      <OpenBadge lang={lang} class="hero__badge" />
+      <div class="hero__ctas">
+        <Button href={`#${ids.commander}`} variant="primary" size="lg">{t(lang, 'hero.cta.primary')}</Button>
+        <Button href={`#${ids.parfums}`} variant="secondary" size="lg">{t(lang, 'hero.cta.secondary')}</Button>
+      </div>
+    </div>
+    <figure class="hero__media">
+      <p class="hero__mega" aria-hidden="true" data-hero-mega>{t(lang, 'hero.mega')}</p>
+      <div class="hero__photo" data-hero-photo>
+        <Picture
+          src={waffle}
+          formats={['avif', 'webp']}
+          widths={[400, 640, 800, 1100]}
+          sizes="(min-width: 64rem) 45vw, calc(100vw - 40px)"
+          quality={55}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          alt={t(lang, 'hero.photo.alt')}
+        />
+      </div>
+      <figcaption class="hero__signature">{t(lang, 'hero.signature')}</figcaption>
+    </figure>
+  </div>
+  <StrataDrip variant="hero" />
+</section>

@@ -1,0 +1,26 @@
+---
+// Icônes décoratives (aria-hidden). Le libellé est porté par le lien ou le bouton parent.
+export type IconName = 'whatsapp' | 'phone' | 'mail' | 'map' | 'instagram' | 'facebook' | 'menu' | 'close' | 'arrow' | 'arrow-left' | 'arrow-up' | 'clock';
+interface Props { name: IconName; size?: number; class?: string }
+const { name, size = 20, class: cls } = Astro.props;
+---
+<svg class:list={['icon', `icon--${name}`, cls]} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+  fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  {name === 'whatsapp' && (
+    <>
+      <path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z" />
+      <path d="M9 8.6c.2-.6.6-.7 1-.7l.6.1.9 2.1-.7 1c.6 1.2 1.5 2.1 2.7 2.7l1-.7 2.1.9c0 .5-.1 1-.6 1.4-.6.5-1.6.6-2.6.2a8.2 8.2 0 0 1-4.6-4.6c-.3-.9-.2-1.8.2-2.4z" fill="currentColor" stroke-width="1" />
+    </>
+  )}
+  {name === 'phone' && <path d="M5 3.5h3.2l1.6 4.2-2 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.2 16.2 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z" />}
+  {name === 'mail' && (<><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M4 7l8 6 8-6" /></>)}
+  {name === 'map' && (<><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></>)}
+  {name === 'instagram' && (<><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" /></>)}
+  {name === 'facebook' && <path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4a20 20 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.1v2.1H8.6v3h2.7V21" />}
+  {name === 'menu' && (<><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></>)}
+  {name === 'close' && (<><path d="M6 6l12 12" /><path d="M18 6L6 18" /></>)}
+  {name === 'arrow' && (<><path d="M4 12h15" /><path d="M13 6l6 6-6 6" /></>)}
+  {name === 'arrow-left' && (<><path d="M20 12H5" /><path d="M11 6l-6 6 6 6" /></>)}
+  {name === 'clock' && (<><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>)}
+  {name === 'arrow-up' && (<><path d="M12 20V5" /><path d="M6 11l6-6 6 6" /></>)}
+</svg>

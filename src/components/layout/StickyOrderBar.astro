@@ -1,0 +1,19 @@
+---
+// Barre de commande mobile (DESIGN_SPEC 2.12). Masquée par ui.ts quand le hero ou le composeur sont visibles.
+import type { Lang } from '../../lib/i18n';
+import { t, sectionIds } from '../../lib/i18n';
+import { waLink } from '../../lib/whatsapp';
+import Icon from '../ui/Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<div class="sticky-bar" data-sticky-bar>
+  <a class="btn btn--primary btn--lg sticky-bar__main" data-melt data-cursor="scoop" href={`#${sectionIds(lang).commander}`}>
+    <span class="btn__label">{t(lang, 'bar.compose')}</span>
+    <span class="btn__drip" aria-hidden="true"></span>
+  </a>
+  <a class="icon-btn sticky-bar__wa" href={waLink(t(lang, 'wa.generic'))} target="_blank" rel="noopener">
+    <Icon name="whatsapp" size={26} />
+    <span class="visually-hidden">{t(lang, 'bar.wa')} {t(lang, 'newtab')}</span>
+  </a>
+</div>

@@ -1,0 +1,25 @@
+---
+// Carte de parfum : bouton qui ouvre la fiche (Popover natif, sans JS).
+import Tub from '../svg/Tub.astro';
+import type { Flavor } from '../svg/_flavor';
+import { flavorStyle } from '../svg/_flavor';
+import { ti, type Lang } from '../../i18n/interactive';
+
+interface Props {
+  flavor: Flavor;
+  lang: Lang;
+}
+const { flavor, lang } = Astro.props;
+---
+<button
+  type="button"
+  class="flavor-card"
+  popovertarget={`fiche-${flavor.id}`}
+  data-flavor={flavor.id}
+  data-cursor="scoop"
+  style={flavorStyle(flavor.id)}
+>
+  <span class="flavor-card__tub"><Tub flavor={flavor.id} withScoop /></span>
+  <span class="flavor-card__name">{flavor.name[lang]}</span>
+  <span class="flavor-card__tag">{ti(lang, `flavors.tag.${flavor.kind}`)}</span>
+</button>

@@ -1,0 +1,48 @@
+---
+// Layout de base (DESIGN_SPEC 7.4). Ordre des feuilles imposé.
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/bricolage-grotesque/index.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/motion.css';
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url';
+import type { Lang } from '../lib/i18n';
+import Seo from '../components/layout/Seo.astro';
+import JsonLd from '../components/layout/JsonLd.astro';
+interface Props { lang: Lang; noindex?: boolean; title?: string; jsonld?: boolean }
+const { lang, noindex = false, title, jsonld = true } = Astro.props;
+---
+<!doctype html>
+<html lang={lang} id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('motion-pending');
+          setTimeout(function () { d.classList.remove('motion-pending'); }, 2500);
+        }
+      })();
+    </script>
+    <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
+    <Seo lang={lang} noindex={noindex} title={title} />
+    {jsonld && <JsonLd lang={lang} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const start = () => import('../scripts/motion').then((m) => m.initMotion({ reduced }));
+      if (document.readyState === 'complete') {
+        ('requestIdleCallback' in window) ? requestIdleCallback(start, { timeout: 1200 }) : setTimeout(start, 200);
+      } else {
+        addEventListener('load', () => ('requestIdleCallback' in window) ? requestIdleCallback(start, { timeout: 1200 }) : setTimeout(start, 200), { once: true });
+      }
+    </script>
+    <script>import '../scripts/open-status'; import '../scripts/ui';</script>
+  </body>
+</html>
